@@ -1,0 +1,153 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", sans-serif;
+}
+
+body{
+    background: #0f172a;
+    color: #e5e7eb;
+    line-height:1.6;
+}
+
+/* Header */
+header{
+    min-height: 100vh;
+    background: linear-gradient(135deg, #020617, #0f172a);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+.menu{
+    position:fixed;
+    top:0;
+    width:100%;
+    background: rgba(2,6,23,0.95);
+    backdrop-filter: blur(10px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    z-index:1000;
+}
+
+.menu ul{
+    display:flex;
+    gap:20px;
+    list-style:none;
+}
+
+.menu a{
+    color:#e5e7eb;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    color:#38bdf8;
+}
+
+.hero h1{
+    font-size:3rem;
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:1.2rem;
+    margin-bottom:20px;
+}
+
+.btn{
+    padding:12px 25px;
+    background:#38bdf8;
+    color:#0f172a;
+    border:none;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* Seções */
+section{
+    padding:80px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:2.5rem;
+    color:#38bdf8;
+}
+
+#sobre p, #contato form{
+    max-width:700px;
+    margin:auto;
+    font-size:1.1rem;
+    text-align:center;
+}
+
+/* Serviços */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background: rgba(2,6,23,0.95);
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px) scale(1.02);
+}
+
+/* Contato */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input, textarea{
+    padding:12px;
+    border-radius:8px;
+    border:none;
+    background:#020617;
+    color:#e5e7eb;
+    resize:none;
+}
+
+textarea{
+    min-height:100px;
+}
+
+form button{
+    align-self:center;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:50px 30px;
+    background: linear-gradient(135deg, #0f172a 0%, #1a1f3a 100%);
+    margin-top:60px;
+    border-top:3px solid #38bdf8;
+}

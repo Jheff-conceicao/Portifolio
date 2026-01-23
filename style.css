@@ -5,16 +5,30 @@
     font-family: "poppins", sans-serif;
 }
 
+:root {
+    --bg:#0f172a;
+    --bg-card:#020617;
+    --text:#e5e7eb;
+    --primary:#38bdf8;
+}
+
+.light {
+    --bg:#d1d5db;
+    --bg-card:#b3b9c5;
+    --text:#020617;
+    --primary:#0ea5e9;
+}
+
 body{
-    background-color: #0f172a;
-    color: #e5e7eb;
+    background: var(--bg);
+    color: var(--text);
     line-height: 1.6;
 }
 
 /*header*/
 header{
     min-height: 100vh;
-    background: linear-gradient(135deg, #020617, #0f172a);
+    background: linear-gradient(135deg, var(--bg-card), var(--bg));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -24,17 +38,33 @@ header{
 
 header h1{
     font-size: 4.5rem;
-    color: #38bdf8;
+    color: var(--primary);
     letter-spacing: 1px;
 }
 
 header p:last-of-type {
     font-size: 1.6rem;
     margin: 15px 0;    
-    color: #38bdf8;
+    color: var(--primary);
     font-weight: 500;
     text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
     min-height: 2.4rem;
+}
+
+header .cargo {
+    font-size: 1.6rem;
+    margin: 15px 0;
+    color: var(--primary);
+    font-weight: 500;
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+}
+
+.cargo {
+    font-size: 1.6rem;
+    margin: 15px 0;
+    color: var(--primary);
+    font-weight: 500;
+    min-height: 2.2rem;
 }
 
 .cursor {
@@ -59,10 +89,23 @@ header p:last-of-type {
     }
 }
 
+@keyframes blinkText {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0.3;
+    }
+}
+
+.blink-text {
+    animation: blinkText 1s infinite;
+}
+
 header p {
     font-size: 1.6rem;
     margin: 15px 0;    
-    color: #cbd5f5;
+    color: var(--text);
 }
 
 /*botao*/
@@ -70,8 +113,8 @@ header p {
     display: inline-block;
     margin-top: 20px;
     padding: 12px 25px;
-    background: #38bdf8;
-    color: #0f172a;
+    background: var(--primary);
+    color: var(--bg);
     text-decoration: none;
     border-radius: 8px;
     font-weight: 600;
@@ -80,6 +123,20 @@ header p {
 
 .btn:hover{
     transform: translateY(-3px);
+}
+
+/*toggle theme*/
+#toggle-theme {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 10px;
+    transition: 0.3s;
+}
+
+#toggle-theme:hover {
+    transform: scale(1.2);
 }
 
 /*seçoes*/
@@ -93,7 +150,7 @@ h2{
     text-align: center;
     margin-bottom: 40px;
     font-size: 2.5rem;
-    color: #38bdf8;
+    color: var(--primary);
     font-weight: 600;
     text-shadow: 0 0 20px rgba(56, 189, 248, 0.6), 0 0 40px rgba(56, 189, 248, 0.3);
     transition: all 0.3s ease;
@@ -121,7 +178,7 @@ h2:hover {
 }
 
 .skill {
-    background: #020617;
+    background: var(--bg-card);
     padding: 20px;
     border-radius: 14px;
     text-align: center;
@@ -136,6 +193,7 @@ h2:hover {
     transform: scale(1.08);
 }
 
+
 /*projetos*/
 .projetos {
     display: grid;
@@ -144,7 +202,7 @@ h2:hover {
 }
 
 .card {
-    background: rgba(2, 6, 23, 0.95);
+    background: var(--bg-card);
     backdrop-filter: blur(10px);
     border-radius: 12px;
     padding: 20px;
@@ -158,7 +216,7 @@ h2:hover {
 
 .card h3 {
     margin-bottom: 10px;
-    color: #38bdf8;
+    color: var(--primary);
 }
 
 .card a {
@@ -203,7 +261,7 @@ footer p {
 footer p:first-child {
     font-size: 1.1rem;
     font-weight: 600;
-    color: #38bdf8;
+    color: var(--primary);
     letter-spacing: 0.5px;
 }
 
@@ -238,7 +296,7 @@ section, header {
     position: fixed;
     top: 0;
     width: 100%;
-    background: rgba(2, 6, 23, 0.95);
+    background: var(--bg-card);
     backdrop-filter: blur(10px);
     display: flex;
     justify-content: space-between;
@@ -283,7 +341,7 @@ section, header {
 /*mobile first*/
 @media (max-width: 768px) {
     header {
-        padding: 120px;
+        padding: 120px 20px;
     }
 
     .menu ul {
@@ -297,4 +355,17 @@ section, header {
     section {
         padding: 60px 15px;
     }
+}
+
+#toggle-theme {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: #38bdf8;
+    transition: color 0.3s ;
+}
+
+#toggle-theme:hover {
+   transform: scale(1.2);
 }

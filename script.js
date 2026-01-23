@@ -20,41 +20,19 @@ const observarElementos = () => {
   elementos.forEach(elemento => observer.observe(elemento));
 };
 
-// ===== Efeito de texto digitando (infinito com cursor) ====
+// ===== Efeito de texto piscando ====
 
 const efetoDigitacao = () => {
-  const texto = "Crio interfaces modernas, responsivas e funcionais.";
   const elementoTexto = document.querySelector("header p:last-of-type");
+  const elementoCargo = document.querySelector(".cargo");
   
-  if (!elementoTexto) return;
+  if (elementoTexto) {
+    elementoTexto.classList.add('blink-text');
+  }
   
-  elementoTexto.classList.add('typing-text');
-  let index = 0;
-  let digitando = true;
-  
-  const digitar = () => {
-    if (digitando) {
-      if (index < texto.length) {
-        elementoTexto.innerHTML = texto.substring(0, index + 1) + '<span class="cursor"></span>';
-        index++;
-        setTimeout(digitar, 60);
-      } else {
-        digitando = false;
-        setTimeout(digitar, 3000);
-      }
-    } else {
-      if (index > 0) {
-        elementoTexto.innerHTML = texto.substring(0, index - 1) + '<span class="cursor"></span>';
-        index--;
-        setTimeout(digitar, 50);
-      } else {
-        digitando = true;
-        setTimeout(digitar, 500);
-      }
-    }
-  };
-  
-  digitar();
+  if (elementoCargo) {
+    elementoCargo.classList.add('blink-text');
+  }
 };
 
 // ===== Inicializar quando o DOM estiver pronto ====
@@ -67,4 +45,27 @@ if (document.readyState === 'loading') {
 } else {
   observarElementos();
   efetoDigitacao();
+}
+
+
+const toggleBtn = document.getElementById("toggle-theme");
+const body = document.body;
+
+// verificar se o botão existe
+if (toggleBtn) {
+  // carregar preferência salva
+  if (localStorage.getItem("theme") === "light") {
+    body.classList.add("light");
+    toggleBtn.textContent = "☀️";
+  }
+
+  // alternar tema
+  toggleBtn.addEventListener("click", () => {
+    body.classList.toggle("light");
+
+    const temaClaro = body.classList.contains("light");
+    toggleBtn.textContent = temaClaro ? "☀️" : "🌙";
+
+    localStorage.setItem("theme", temaClaro ? "light" : "dark");
+  });
 }

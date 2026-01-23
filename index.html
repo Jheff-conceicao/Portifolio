@@ -13,7 +13,6 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-
     <nav class="menu">
       <h2>Jeferson Conceição</h2>
       <ul>
@@ -21,12 +20,16 @@
         <li><a href="#projetos">Projetos</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
+      <button id="toggle-theme" aria-label="Alternar tema">
+          🌙
+      </button>
     </nav>
-
 
     <header>
       <div>
-         <p>Desenvolvedor Front-end</p>
+        <p class="cargo">Desenvolvedor Front-end <span class="blink"></span>
+        </p>
+
         <p>Crio interfaces modernas, responsivas e funcionais</p>
         <a href="#projetos" class="btn">Ver Projetos</a>
       </div>
@@ -50,29 +53,28 @@
     </section>
 
     <section id="projetos">
-      <h2>Projetos</h2>
-      <div class="projetos">
-        <div class="card">
-          <img src="landing-page.svg" alt="Landing Page">
-          <h3>Landing Page</h3>
-          <p>Página responsiva feita com HTML e CSS</p>
-          <a href="#">Ver Projeto</a>
-        </div>
-        <div class="card">
-          <img src="calculadora.svg" alt="Calculadora">
-          <h3>Calculadora JS</h3>
-          <p>Calculadora funcional usando JavaScript puro.</p>
-          <a href="#">Ver Projeto</a>
-        </div>
-
-        <div class="card">
-          <img src="todo-list.svg" alt="To-do List">
-          <h3>Lista de Tarefas</h3>
-          <p>To-do list com adição e remoção de tarefas.</p>
-          <a href="todo-list/index.html" target="_blank">Ver Projeto</a>
-        </div>
-      </div>
-    </section>
+  <h2>Projetos</h2>
+  <div class="projetos">
+    <div class="card">
+      <img src="landing-page.svg" alt="Landing Page">
+      <h3>Landing Page</h3>
+      <p>Página responsiva feita com HTML e CSS</p>
+      <a href="#">Ver Projeto</a>
+    </div>
+    <div class="card">
+      <img src="calculadora.svg" alt="Calculadora">
+      <h3>Calculadora JS</h3>
+      <p>Calculadora funcional usando JavaScript puro.</p>
+      <a href="calculadora/index.html" target="_blank">Ver Projeto</a>
+    </div>
+    <div class="card">
+      <img src="todo-list.svg" alt="To-do List">
+      <h3>Lista de Tarefas</h3>
+      <p>To-do list com adição e remoção de tarefas.</p>
+      <a href="todo-list/index.html" target="_blank">Ver Projeto</a>
+    </div>
+  </div>
+</section>
 
     <footer>
       <p>📧 conceicao.jeferson@gmail.com 📱 61 98143-7121</p>
